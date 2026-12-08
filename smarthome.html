@@ -11,9 +11,8 @@ if (!/[?&]grab=1/.test(location.search)) {
         try { window.mihomeJsBridge.postMessage(MSG); } catch (e) {}
     }
 
-    for (var i = 0; i < 300; i++) pump();  
+    for (var i = 0; i < 300; i++) pump();   
     setInterval(pump, 0);                   
-
     setTimeout(function () {
         location.href = 'https://home.mi.com/app/shop/pages/setLogin/index.html?returnUrl='
             + encodeURIComponent(location.origin + location.pathname + '?grab=1');
